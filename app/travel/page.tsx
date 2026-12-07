@@ -114,6 +114,16 @@ export default function TravelPage() {
             deposit details can be planned properly.
           </p>
           <p className="mt-4 text-base leading-8 text-[#dbc8a7]">
+            Before you travel for an appointment, use{" "}
+            <a
+              href="https://needlebooking.com/guides/book-a-visiting-tattoo-artist"
+              className="text-[#e1c18c] underline underline-offset-4"
+            >
+              NeedleBooking’s guest artist booking guide
+            </a>{" "}
+            to confirm who handles the request, where to go, and what happens if dates change.
+          </p>
+          <p className="mt-4 text-base leading-8 text-[#dbc8a7]">
             Known travel and guest locations include Enfield, Connecticut and Redondo Beach, California, with other
             locations available by request when scheduling allows.
           </p>
