@@ -51,7 +51,7 @@ export function SiteFooter() {
         <p className="mt-4 text-sm text-[#d7c4a1]">
           Also built by Alex: {" "}
           <Link
-            href="https://needlebook.com"
+            href="https://needlebooking.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block py-1 underline underline-offset-4 hover:text-[#f0dfbf]"
