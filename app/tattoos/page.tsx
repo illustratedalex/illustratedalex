@@ -1,12 +1,13 @@
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, studioJsonLd } from "@/lib/seo";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { StudioHours } from "@/components/studio-hours";
 import { bookingUrl, serviceAreaSentence, studioAddress } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
   "/tattoos",
   "Tattoo Shop in Claremont, NH | Illustrated Alex",
-  "Custom tattoo shop at 18 Opera House Square in Claremont, NH. Fine line, black and gray, cover-ups, and large-scale pieces. Text Illustrated Alex before you book.",
+  "Custom tattoos in Claremont, NH. One-on-one appointments, Wed–Sun hours. Book online at Illustrated Alex.",
 );
 
 const tattooNotes = [
@@ -32,6 +33,7 @@ const tattooNotes = [
 export default function TattoosPage() {
   return (
     <div className="bg-[#111] text-[#f0dfbf]">
+      <JsonLd data={studioJsonLd} />
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mb-12 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">Tattoos</p>

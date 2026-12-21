@@ -1,6 +1,7 @@
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, studioJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { FloatingTextButton } from "@/components/floating-text-button";
+import { JsonLd } from "@/components/json-ld";
 import { StudioHours } from "@/components/studio-hours";
 import { StudioMedia } from "@/components/studio-media";
 import { BOOKING_URL, STUDIO_PHONE, TEXT_STUDIO_URL, serviceAreaSentence } from "@/data/site-content";
@@ -14,6 +15,7 @@ export const metadata = createPageMetadata(
 export default function ContactPage() {
   return (
     <div className="bg-[#111] text-[#f0dfbf]">
+      <JsonLd data={studioJsonLd} />
       <div id="book" className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mb-12 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">Contact</p>

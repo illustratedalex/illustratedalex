@@ -1,11 +1,12 @@
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, studioJsonLd } from "@/lib/seo";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { bookingUrl } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
   "/piercings",
   "Body Piercing in Claremont, NH | Illustrated Alex",
-  "Professional ear and body piercing in Claremont, NH. Explore placements, jewelry and aftercare, then text Illustrated Alex to discuss an appointment.",
+  "Body piercing in Claremont, NH. One-on-one appointments, Wed–Sun hours. Book online at Illustrated Alex.",
 );
 
 const piercingTypes = [
@@ -17,6 +18,7 @@ const piercingTypes = [
 export default function PiercingsPage() {
   return (
     <div className="bg-[#111] text-[#f0dfbf]">
+      <JsonLd data={studioJsonLd} />
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mb-12 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">Piercings</p>

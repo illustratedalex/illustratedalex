@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { products } from "../data/catalog.ts";
 import { productJsonLd } from "../data/product-schema.ts";
+import { clientReviews } from "../data/reviews.ts";
 import { studioAddress, studioGeo, studioHours, studioHoursSummary } from "../data/site-content.ts";
-import { studioJsonLd } from "../lib/seo.ts";
+import { homepageReviews, homepageStudioJsonLd, SITE_URL, sitemapLastModified, studioJsonLd } from "../lib/seo.ts";
 
 const site = "https://www.illustratedalex.com";
 
@@ -27,6 +28,38 @@ test("studio facts use 18 Opera House Square and published hours", () => {
   assert.equal(studioJsonLd.sameAs.includes("https://www.instagram.com/illustratedalex/"), true);
   assert.equal(studioJsonLd.sameAs.some((url) => url.includes("madflasher.com/studios/illustratedalex")), true);
   assert.equal(studioJsonLd.areaServed.some((area) => area.name === "Bellows Falls"), true);
+  assert.equal(studioJsonLd.url, `${site}/`);
+  assert.equal(SITE_URL, site);
+});
+
+test("homepage review markup uses only the published Google excerpts shown on the page", () => {
+  const published = clientReviews.filter(
+    (review) => review.siteSlug === "illustrated-alex" && review.status === "published" && review.featured,
+  );
+  assert.equal(homepageReviews.length, published.length);
+  assert.equal(homepageStudioJsonLd.aggregateRating.reviewCount, published.length);
+  assert.equal(homepageStudioJsonLd.review.length, published.length);
+  assert.equal(
+    homepageStudioJsonLd.aggregateRating.ratingValue,
+    published.reduce((sum, review) => sum + review.rating, 0) / published.length,
+  );
+  for (const [index, review] of published.entries()) {
+    assert.equal(homepageStudioJsonLd.review[index].author.name, review.reviewerName);
+    assert.equal(homepageStudioJsonLd.review[index].reviewBody, review.quote);
+    assert.equal(homepageStudioJsonLd.review[index].reviewRating.ratingValue, review.rating);
+  }
+  assert.equal("aggregateRating" in studioJsonLd, false);
+  assert.equal("review" in studioJsonLd, false);
+});
+
+test("sitemap lastmod dates stay on the www host map", () => {
+  assert.equal(sitemapLastModified(""), "2026-12-21");
+  assert.equal(sitemapLastModified("/tattoos"), "2026-12-21");
+  assert.equal(sitemapLastModified("/piercings"), "2026-12-21");
+  assert.equal(sitemapLastModified("/services"), "2026-12-21");
+  assert.equal(sitemapLastModified("/contact"), "2026-12-21");
+  assert.equal(sitemapLastModified("/travel"), "2026-10-18");
+  assert.equal(sitemapLastModified("/shop/products/h2ocean-piercing-spray-4oz"), "2026-11-17");
 });
 
 test("product schema uses the catalog price, image, availability, and brand", () => {

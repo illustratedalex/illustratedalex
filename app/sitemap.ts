@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { categoriesWithProducts, categoryPath, departments, productPath, publishedProducts } from "@/data/catalog";
+import { SITE_URL, sitemapLastModified } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-const baseUrl = "https://www.illustratedalex.com";
 const routes = [
   "",
   "/portfolio",
@@ -24,7 +24,8 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${SITE_URL}${route}`,
+    lastModified: sitemapLastModified(route),
     changeFrequency: "monthly" as const,
     priority: route === "" ? 1 : 0.8,
   }));
