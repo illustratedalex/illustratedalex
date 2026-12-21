@@ -1,5 +1,6 @@
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, studioJsonLd } from "@/lib/seo";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { bookingUrl, services } from "@/data/site-content";
@@ -13,6 +14,7 @@ export const metadata = createPageMetadata(
 export default function ServicesPage() {
   return (
     <div className="bg-[#f3efe6] text-[#1a1511]">
+    <JsonLd data={studioJsonLd} />
     <div className="mx-auto w-full max-w-6xl space-y-12 px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="Services"

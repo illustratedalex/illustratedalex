@@ -1,9 +1,10 @@
-import { createPageMetadata, studioJsonLd } from "@/lib/seo";
+import { createPageMetadata, homepageReviews, homepageStudioJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { FloatingTextButton } from "@/components/floating-text-button";
+import { JsonLd } from "@/components/json-ld";
 import { TrackedLink } from "@/components/tracked-link";
-import { clientReviews, PUBLIC_SITE_SLUG, REVIEWS_SOURCE_URL } from "@/data/reviews";
+import { REVIEWS_SOURCE_URL } from "@/data/reviews";
 import {
   BOOKING_URL,
   GIFT_CARD_URL,
@@ -37,19 +38,14 @@ const piercingPreview = galleryItems
   .sort((a, b) => a.sortOrder - b.sortOrder)
   .slice(0, 2);
 
-const featuredReviews = clientReviews
-  .filter((review) => review.siteSlug === PUBLIC_SITE_SLUG && review.status === "published" && review.featured)
-  .sort((a, b) => a.sortOrder - b.sortOrder);
+const featuredReviews = homepageReviews;
 
 const heroShopUrl = "/shop";
 
 export default function Home() {
   return (
     <div className="bg-[#0a0a0a]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(studioJsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={homepageStudioJsonLd} />
       <div className="border-b border-[#7d5b2e]/40 bg-[#14110d] px-4 py-2 text-center">
         <a
           href={madFlasherStudioUrl}
