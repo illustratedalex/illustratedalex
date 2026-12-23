@@ -75,6 +75,12 @@ Required env:
 
 Until the server credentials and Catalog variation ids are set, checkout tells the customer to call the studio. The GoDaddy static deploy cannot hold the access token.
 
+## Tattoo try-on
+
+`/try-on` is a free, in-browser placement preview. A visitor picks a body photo and a tattoo design, then drags, resizes, and rotates the art on the photo. Light paper is lifted off the design, and a multiply blend lets skin texture show through. No photo is uploaded, and the page uses no paid image service or API key.
+
+The repo has finished tattoo photos, not isolated flash sheets, so the page asks the visitor to upload their own design.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
