@@ -20,7 +20,7 @@ export default function TryOnPage() {
             where you want it. Illustrated Alex is at 18 Opera House Square in Claremont, NH.
           </p>
           <p className="max-w-2xl text-sm leading-6 text-[#be9a62]">
-            Your photos never leave this device. The try-on runs in your browser, and nothing is uploaded or stored.
+            The try-on processes photos locally in your browser and does not upload them to Illustrated Alex. Downloading saves a copy to your device. Clear photos when finished.
           </p>
         </div>
         <TryOnEditor />

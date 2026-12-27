@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { TrackedLink } from "@/components/tracked-link";
 import { bookingUrl } from "@/data/site-content";
-import { cylindricalSourceX, desaturateInk, knockOutLightBackground } from "@/lib/try-on-ink";
+import { cylindricalSourceX, desaturateInk, knockOutLightBackground, fitScale, clampScale, normalizeRotation } from "@/lib/try-on-ink";
 
 const MAX_EDGE = 1600;
 
@@ -64,7 +64,7 @@ async function fileToCanvas(file: File) {
   return canvas;
 }
 
-function processDesign(source: HTMLCanvasElement, blackAndGrey: boolean) {
+function processDesign(source: HTMLCanvasElement, blackAndGrey: boolean, removePaper: boolean) {
   const canvas = document.createElement("canvas");
   canvas.width = source.width;
   canvas.height = source.height;
@@ -72,7 +72,7 @@ function processDesign(source: HTMLCanvasElement, blackAndGrey: boolean) {
   if (!context) return source;
   context.drawImage(source, 0, 0);
   const image = context.getImageData(0, 0, canvas.width, canvas.height);
-  knockOutLightBackground(image);
+  if (removePaper) knockOutLightBackground(image);
   if (blackAndGrey) desaturateInk(image);
   context.putImageData(image, 0, 0);
   return canvas;
@@ -137,18 +137,23 @@ export function TryOnEditor() {
 
   const [hasBody, setHasBody] = useState(false);
   const [hasDesign, setHasDesign] = useState(false);
-  const [transform, setTransform] = useState<Transform>({ x: 0, y: 0, scale: 0.42, rotation: 0 });
+  const [designVersion, setDesignVersion] = useState(0);
+  const [removePaper, setRemovePaper] = useState(true);
+  const [busy, setBusy] = useState(0);
+  const requestRef = useRef({ body: 0, design: 0 });
+  const pendingRef = useRef(0);
+  const [transform, setTransform] = useState<Transform>({ x: 0, y: 0, scale: 1, rotation: 0 });
   const [ink, setInk] = useState(0.7);
   const [soften, setSoften] = useState(0.8);
   const [wrap, setWrap] = useState(0.28);
   const [blackAndGrey, setBlackAndGrey] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [readyToBook, setReadyToBook] = useState(false);
+
 
   useEffect(() => {
     const design = designCanvasRef.current;
-    inkCanvasRef.current = design ? warpDesign(processDesign(design, blackAndGrey), wrap) : null;
-  }, [blackAndGrey, hasDesign, wrap]);
+    inkCanvasRef.current = design ? warpDesign(processDesign(design, blackAndGrey, removePaper), wrap) : null;
+  }, [blackAndGrey, designVersion, hasDesign, removePaper, wrap]);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -157,8 +162,8 @@ export function TryOnEditor() {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    canvas.width = body.width;
-    canvas.height = body.height;
+    if (canvas.width !== body.width) canvas.width = body.width;
+    if (canvas.height !== body.height) canvas.height = body.height;
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.drawImage(body, 0, 0);
 
@@ -168,7 +173,8 @@ export function TryOnEditor() {
     context.save();
     context.translate(transform.x, transform.y);
     context.rotate(transform.rotation);
-    context.scale(transform.scale, transform.scale);
+    const scale = fitScale(body.width, body.height, prepared.width, prepared.height) * transform.scale;
+    context.scale(scale, scale);
     context.globalAlpha = ink;
     context.globalCompositeOperation = "multiply";
     if (soften > 0) context.filter = `blur(${soften}px)`;
@@ -177,51 +183,82 @@ export function TryOnEditor() {
   }, [ink, soften, transform]);
 
   useEffect(() => {
-    const design = designCanvasRef.current;
-    inkCanvasRef.current = design ? warpDesign(processDesign(design, blackAndGrey), wrap) : null;
     draw();
-  }, [blackAndGrey, draw, hasBody, hasDesign, wrap]);
+  }, [blackAndGrey, designVersion, draw, hasBody, hasDesign, removePaper, wrap]);
 
   async function onPick(file: File | undefined, kind: "body" | "design") {
     setError(null);
     if (!file) return;
-    if (!file.type.startsWith("image/") && !isHeic(file)) {
+    if (!file.type.startsWith("image/") && !isHeic(file) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
       setError("Use a photo from your camera or a JPG, PNG, or HEIC file.");
       return;
     }
+    const request = ++requestRef.current[kind];
+    pendingRef.current += 1;
+    setBusy(pendingRef.current);
     try {
       const canvas = await fileToCanvas(file);
+      if (request !== requestRef.current[kind]) return;
       if (kind === "body") {
         bodyCanvasRef.current = canvas;
         setHasBody(true);
         setTransform({
           x: canvas.width / 2,
           y: canvas.height / 2,
-          scale: Math.min(0.55, (canvas.width * 0.55) / Math.max(canvas.width, 1)),
+          scale: 1,
           rotation: 0,
         });
       } else {
         designCanvasRef.current = canvas;
         setHasDesign(true);
+        setDesignVersion((version) => version + 1);
         const body = bodyCanvasRef.current;
         if (body) {
-          const fit = Math.min(body.width, body.height) * 0.55;
-          setTransform((current) => ({
-            ...current,
+          setTransform({
             x: body.width / 2,
             y: body.height / 2,
-            scale: fit / Math.max(canvas.width, canvas.height),
-          }));
+            scale: 1,
+            rotation: 0,
+          });
         }
       }
-      setReadyToBook(true);
     } catch {
+      if (request !== requestRef.current[kind]) return;
       setError(
         isHeic(file)
           ? "This browser could not open that HEIC photo. Save it as JPG and try again."
           : "That photo could not be opened. Try a JPG or PNG.",
       );
+    } finally {
+      pendingRef.current -= 1;
+      setBusy(pendingRef.current);
     }
+  }
+
+  function resetPlacement() {
+    const body = bodyCanvasRef.current;
+    if (!body) return;
+    pointersRef.current.clear();
+    gestureRef.current = null;
+    setTransform({ x: body.width / 2, y: body.height / 2, scale: 1, rotation: 0 });
+  }
+
+  function clearPhotos() {
+    requestRef.current.body += 1;
+    requestRef.current.design += 1;
+    bodyCanvasRef.current = null;
+    designCanvasRef.current = null;
+    inkCanvasRef.current = null;
+    pointersRef.current.clear();
+    gestureRef.current = null;
+    for (const ref of [bodyInputRef, cameraInputRef, designInputRef]) {
+      if (ref.current) ref.current.value = "";
+    }
+    const canvas = canvasRef.current;
+    if (canvas) { canvas.width = 1; canvas.height = 1; }
+    setHasBody(false);
+    setHasDesign(false);
+    setError(null);
   }
 
   function canvasPoint(event: ReactPointerEvent<HTMLCanvasElement>) {
@@ -235,7 +272,7 @@ export function TryOnEditor() {
   }
 
   function onPointerDown(event: ReactPointerEvent<HTMLCanvasElement>) {
-    if (!hasDesign) return;
+    if (!hasDesign || busy) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointersRef.current.set(event.pointerId, canvasPoint(event));
     const points = [...pointersRef.current.values()];
@@ -278,8 +315,8 @@ export function TryOnEditor() {
       const nextAngle = angle(points[0], points[1]);
       setTransform({
         ...gesture.start,
-        scale: Math.min(2.4, Math.max(0.08, gesture.start.scale * (nextDistance / gesture.startDistance))),
-        rotation: gesture.start.rotation + (nextAngle - gesture.startAngle),
+        scale: clampScale(gesture.start.scale * (nextDistance / gesture.startDistance)),
+        rotation: normalizeRotation(gesture.start.rotation + (nextAngle - gesture.startAngle)),
       });
     }
   }
@@ -302,15 +339,22 @@ export function TryOnEditor() {
 
   function downloadResult() {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || busy) return;
+    setError(null);
     canvas.toBlob((blob) => {
-      if (!blob) return;
+      if (!blob) {
+        setError("The preview could not be saved. Please try again.");
+        return;
+      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
       link.download = "illustrated-alex-tattoo-try-on.jpg";
+      document.body.appendChild(link);
       link.click();
-      URL.revokeObjectURL(url);
+      link.remove();
+      // Safari can consume the object URL after the click handler returns.
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     }, "image/jpeg", 0.92);
   }
 
@@ -344,14 +388,22 @@ export function TryOnEditor() {
           accept="image/*,.heic,.heif"
           capture="environment"
           className="sr-only"
-          onChange={(event) => onPick(event.target.files?.[0], "body")}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            void onPick(file, "body");
+          }}
         />
         <input
           ref={bodyInputRef}
           type="file"
           accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
           className="sr-only"
-          onChange={(event) => onPick(event.target.files?.[0], "body")}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            void onPick(file, "body");
+          }}
         />
       </section>
 
@@ -373,11 +425,21 @@ export function TryOnEditor() {
           type="file"
           accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
           className="sr-only"
-          onChange={(event) => onPick(event.target.files?.[0], "design")}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            void onPick(file, "design");
+          }}
         />
       </section>
 
-      {error ? <p className="text-sm leading-6 text-[#f0b4a0]">{error}</p> : null}
+      {busy ? <p role="status" className="text-sm">Preparing image…</p> : null}
+      {error ? <p role="alert" className="text-sm leading-6 text-[#f0b4a0]">{error}</p> : null}
+      {hasBody || hasDesign || busy ? (
+        <button type="button" onClick={clearPhotos} className="min-h-11 rounded-full border border-[#bc8f4d] px-5 text-sm">
+          CLEAR PHOTOS
+        </button>
+      ) : null}
 
       {hasBody ? (
         <section className="rounded-xl border border-[#7d5b2e]/40 bg-[#0f0f0f] p-5 sm:p-6">
@@ -393,17 +455,31 @@ export function TryOnEditor() {
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
+            onLostPointerCapture={onPointerUp}
+            aria-label="Tattoo placement preview"
+            tabIndex={hasDesign ? 0 : -1}
+            onKeyDown={(event) => {
+              const offsets: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+              const offset = offsets[event.key];
+              if (!offset || !hasDesign || busy) return;
+              event.preventDefault();
+              const step = event.shiftKey ? 20 : 5;
+              setTransform((current) => ({ ...current, x: current.x + offset[0] * step, y: current.y + offset[1] * step }));
+            }}
           />
 
           {hasDesign ? (
             <div className="mt-5 space-y-4">
+              <button type="button" onClick={resetPlacement} className="min-h-11 rounded-full border border-[#bc8f4d] px-5 text-sm">
+                RESET PLACEMENT
+              </button>
               <label className="block text-sm text-[#f0dfbf]">
                 Size
                 <input
                   className={fieldClass}
                   type="range"
-                  min={0.08}
-                  max={2.2}
+                  min={0.05}
+                  max={5}
                   step={0.01}
                   value={transform.scale}
                   onChange={(event) => setTransform((current) => ({ ...current, scale: Number(event.target.value) }))}
@@ -462,7 +538,11 @@ export function TryOnEditor() {
                   onChange={(event) => setWrap(Number(event.target.value))}
                 />
               </label>
-              <label className="flex items-center gap-3 text-sm text-[#dbc8a7]">
+              <label className="flex min-h-11 items-center gap-3 text-sm text-[#dbc8a7]">
+                <input type="checkbox" checked={removePaper} onChange={(event) => setRemovePaper(event.target.checked)} className="h-5 w-5 accent-[#bc8f4d]" />
+                Remove light background
+              </label>
+              <label className="flex min-h-11 items-center gap-3 text-sm text-[#dbc8a7]">
                 <input
                   type="checkbox"
                   checked={blackAndGrey}
@@ -480,6 +560,7 @@ export function TryOnEditor() {
             <button
               type="button"
               onClick={downloadResult}
+              disabled={busy > 0}
               className="mt-5 min-h-11 rounded-full border border-[#bc8f4d] bg-transparent px-5 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
             >
               DOWNLOAD PREVIEW
@@ -488,7 +569,7 @@ export function TryOnEditor() {
         </section>
       ) : null}
 
-      {readyToBook && hasBody && hasDesign ? (
+      {!busy && hasBody && hasDesign ? (
         <section className="rounded-xl border border-[#7d5b2e]/40 bg-[#0f0f0f] p-5 sm:p-6">
           <TrackedLink
             href={bookingUrl}
@@ -501,8 +582,8 @@ export function TryOnEditor() {
             BOOK THIS TATTOO
           </TrackedLink>
           <p className="mt-3 text-sm leading-6 text-[#dbc8a7]">
-            This is a placement preview. The real piece is custom-drawn by the artist for your body, not copied from this
-            mockup.
+            This is a placement preview, not a final tattoo design. Download it first if you want to show your artist.
+            The image is not sent to Square. The real piece is custom-drawn for your body.
           </p>
         </section>
       ) : null}

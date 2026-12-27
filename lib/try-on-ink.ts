@@ -55,3 +55,17 @@ export function cylindricalSourceX(destX: number, width: number, wrap: number) {
   const mapped = Math.asin(Math.max(-1, Math.min(1, nx * Math.sin(max)))) / max;
   return ((mapped + 1) / 2) * (width - 1);
 }
+
+// Relative sizing keeps the initial fit and range consistent regardless of upload order or image dimensions.
+export function fitScale(bodyWidth: number, bodyHeight: number, designWidth: number, designHeight: number) {
+  return Math.min(bodyWidth, bodyHeight) * 0.55 / Math.max(designWidth, designHeight, 1);
+}
+
+export function clampScale(value: number) {
+  return Math.min(5, Math.max(0.05, value));
+}
+
+export function normalizeRotation(radians: number) {
+  const turn = Math.PI * 2;
+  return ((radians + Math.PI) % turn + turn) % turn - Math.PI;
+}
