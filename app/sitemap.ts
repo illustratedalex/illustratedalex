@@ -8,6 +8,7 @@ const routes = [
   "",
   "/portfolio",
   "/tattoos",
+  "/try-on",
   "/piercings",
   "/services",
   "/aftercare",

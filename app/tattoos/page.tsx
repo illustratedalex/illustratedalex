@@ -101,6 +101,12 @@ export default function TattoosPage() {
               BOOK A TATTOO
             </Link>
             <Link
+              href="/try-on"
+              className="rounded-full border border-[#bc8f4d] bg-transparent px-8 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
+            >
+              TRY A TATTOO ON
+            </Link>
+            <Link
               href="/portfolio"
               className="rounded-full border border-[#bc8f4d] bg-transparent px-8 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
             >

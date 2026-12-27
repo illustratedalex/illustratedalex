@@ -116,6 +116,7 @@ export const GA_MEASUREMENT_ID = "G-Z9393L9072";
 export const primaryNav = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/tattoos", label: "Tattoos" },
+  { href: "/try-on", label: "Try-On" },
   { href: "/piercings", label: "Piercings" },
   { href: "/services", label: "Services" },
   { href: "/aftercare", label: "Aftercare" },
