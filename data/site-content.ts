@@ -102,7 +102,8 @@ export const CHI_BOOKING_URL =
 export const BOOKING_URL = ALEX_BOOKING_URL;
 /** @deprecated Use BOOKING_URL */
 export const bookingUrl = BOOKING_URL;
-export const BOOKING_HOW_IT_WORKS = "Appointments are booked online through Square.";
+export const BOOKING_HOW_IT_WORKS = "All appointments are made online.";
+export const BOOKING_PHONE_NOTE = "We usually can't answer the phone while we're with clients.";
 export const SHOP_URL = "https://shop.illustratedalex.com";
 export const AFTERCARE_SHOP_URL =
   "https://shop.illustratedalex.com/shop/aftercare/TKJXRAGCXIFVYPBT3CPWRAGL?page=1&limit=30&sort_by=category_order&sort_order=asc";

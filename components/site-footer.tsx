@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { BookingButton } from "@/components/booking-button";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
 import { TrackedLink } from "@/components/tracked-link";
 import {
-  BOOKING_HOW_IT_WORKS,
   businessFullName,
   GIFT_CARD_URL,
   primaryNav,
@@ -16,7 +16,7 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-10 sm:px-6 md:pb-12 lg:px-8">
         <section className="mb-8 rounded-xl border border-[#c9a15a]/50 bg-[#14110d] p-5 sm:p-6">
           <h2 className="font-display text-2xl font-semibold text-[#f0dfbf] sm:text-3xl">Book your appointment</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-[#dbc8a7]">{BOOKING_HOW_IT_WORKS}</p>
+          <BookingHowItWorks className="mt-2" />
           <div className="mt-5">
             <BookingButton source="footer" />
           </div>

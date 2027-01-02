@@ -2,6 +2,7 @@ import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BookingCta } from "@/components/booking-cta";
 import { BookingButton } from "@/components/booking-button";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
 
 export const metadata = createPageMetadata(
   "/piercings",
@@ -76,10 +77,10 @@ export default function PiercingsPage() {
 
         <section className="mt-8 rounded-xl border border-[#7d5b2e]/40 bg-[#0f0f0f] p-6 sm:p-8">
           <h2 className="font-display text-3xl font-semibold text-[#f0dfbf]">Ready to book?</h2>
+          <BookingHowItWorks className="mt-3" />
           <p className="mt-3 mb-6 text-sm leading-7 text-[#dbc8a7]">
-            Appointments are booked online through Square. Piercing appointments start with a consultation — placement,
-            jewelry, and aftercare discussed before anything starts. Walk-ins for quick services may be available when
-            the schedule allows.
+            Piercing appointments start with a consultation — placement, jewelry, and aftercare discussed before
+            anything starts. Walk-ins for quick services may be available when the schedule allows.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <BookingButton source="piercings_page_footer" />

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookingCta } from "@/components/booking-cta";
 import { BookingButton } from "@/components/booking-button";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
 import { aboutBio, ALEX_BOOKING_URL, CHI_BOOKING_URL } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
@@ -97,9 +98,7 @@ export default function ArtistsPage() {
                 welcoming and positive experience. Piercing services are performed as part of a supervised
                 apprenticeship, and available services may vary as training progresses.
               </p>
-              <p className="text-base leading-8 text-[#dbc8a7]">
-                Appointments with Chi are booked through the Illustrated Alex Square booking system.
-              </p>
+              <BookingHowItWorks />
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <BookingButton source="artists_chi" label="Book with Chi" href={CHI_BOOKING_URL} />

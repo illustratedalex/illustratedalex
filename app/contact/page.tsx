@@ -24,7 +24,7 @@ export default function ContactPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">Contact</p>
           <h1 className="font-display text-4xl font-semibold text-[#f0dfbf] sm:text-6xl">Contact the Studio</h1>
           <p className="max-w-3xl text-base leading-7 text-[#dbc8a7] sm:text-lg sm:leading-8">
-            Appointments are booked online through Square. Text the studio if you have a tattoo reference or a
+            All appointments are made online. Text the studio if you have a tattoo reference or a
             piercing question.
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function ContactPage() {
               <p className="mt-2 font-display text-3xl font-semibold text-[#f0dfbf] sm:text-4xl">(603) 843-7005</p>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-[#dbc8a7]">
                 If you have a tattoo reference image, text it to me first. I&rsquo;ll let you know how much time to
-                book online through Square.
+                book online.
               </p>
             </section>
 
@@ -57,7 +57,7 @@ export default function ContactPage() {
                 {
                   number: "3",
                   title: "FOR BOOKING HELP",
-                  body: "If you are unsure which Square service to choose, text first and I’ll point you in the right direction.",
+                  body: "If you are unsure which service to choose, text first and I’ll point you in the right direction.",
                 },
               ].map((item) => (
                 <article key={item.number} className="rounded-xl border border-[#7d5b2e]/35 bg-[#0f0f0f] p-5 sm:p-6">

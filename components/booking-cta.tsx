@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BookingButton } from "@/components/booking-button";
-import { BOOKING_HOW_IT_WORKS, TEXT_STUDIO_URL } from "@/data/site-content";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
+import { TEXT_STUDIO_URL } from "@/data/site-content";
 
 type BookingCtaProps = {
   source: string;
@@ -30,9 +31,7 @@ export function BookingCta({
       >
         {heading}
       </h2>
-      <p className={`mt-3 max-w-2xl text-base leading-7 ${isLight ? "text-[#5c5047]" : "text-[#dbc8a7]"}`}>
-        {BOOKING_HOW_IT_WORKS}
-      </p>
+      <BookingHowItWorks tone={isLight ? "light" : "dark"} className="mt-3" />
       <div className="mt-6 flex flex-col items-start gap-3">
         <BookingButton source={source} />
         <p className={`text-sm leading-6 ${isLight ? "text-[#5c5047]" : "text-[#c4aa7f]"}`}>

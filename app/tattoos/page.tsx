@@ -2,6 +2,7 @@ import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BookingCta } from "@/components/booking-cta";
 import { BookingButton } from "@/components/booking-button";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
 import { StudioHours } from "@/components/studio-hours";
 import { serviceAreaSentence, studioAddress } from "@/data/site-content";
 
@@ -93,9 +94,9 @@ export default function TattoosPage() {
 
         <section className="mt-8 rounded-xl border border-[#7d5b2e]/40 bg-[#0f0f0f] p-6 sm:p-8">
           <h2 className="font-display text-3xl font-semibold text-[#f0dfbf]">Ready to plan a tattoo?</h2>
+          <BookingHowItWorks className="mt-3" />
           <p className="mt-3 mb-6 text-sm leading-7 text-[#dbc8a7]">
-            Appointments are booked online through Square. Look through the portfolio, and text the studio if you want
-            help deciding how much time the piece needs.
+            Look through the portfolio, and text the studio if you want help deciding how much time the piece needs.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <BookingButton source="tattoos_page_footer" label="Book Your Appointment" />

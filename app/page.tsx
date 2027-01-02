@@ -2,10 +2,10 @@ import { createPageMetadata, studioJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { BookingButton, bookingButtonLargeClass } from "@/components/booking-button";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
 import { TrackedLink } from "@/components/tracked-link";
 import { clientReviews, PUBLIC_SITE_SLUG, REVIEWS_SOURCE_URL } from "@/data/reviews";
 import {
-  BOOKING_HOW_IT_WORKS,
   GIFT_CARD_URL,
   TEXT_STUDIO_URL,
   businessTagline,
@@ -66,7 +66,7 @@ export default function Home() {
           <div>
             <div className="rounded-2xl border border-[#e0b15a]/70 bg-black/55 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-5">
               <BookingButton source="homepage_hero" className={bookingButtonLargeClass} />
-              <p className="mt-3 max-w-xl text-[13px] leading-5 text-[#f0dfbf] sm:text-base sm:leading-6">{BOOKING_HOW_IT_WORKS}</p>
+              <BookingHowItWorks tone="hero" className="mt-3" />
             </div>
 
             <p className="mt-6 text-[11px] font-semibold tracking-[0.2em] text-[#d6b27d]">{businessTagline.toUpperCase()}</p>
@@ -274,7 +274,7 @@ export default function Home() {
 
           <div className="rounded-xl border border-[#c9a15a]/55 bg-[#0f0f0f] p-6 sm:p-8">
             <h2 className="font-display text-3xl font-semibold text-[#f0dfbf] sm:text-4xl">Book your appointment</h2>
-            <p className="mt-3 max-w-2xl text-base leading-8 text-[#dbc8a7]">{BOOKING_HOW_IT_WORKS}</p>
+            <BookingHowItWorks className="mt-3" />
             <div className="mt-6">
               <BookingButton source="homepage_book_section" />
             </div>

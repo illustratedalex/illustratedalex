@@ -27,7 +27,7 @@ export function BookingButton({
       eventParams={{ source }}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${label} on Square`}
+      aria-label={`${label} online`}
       className={className}
     >
       {label}
