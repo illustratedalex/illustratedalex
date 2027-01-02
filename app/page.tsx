@@ -66,7 +66,7 @@ export default function Home() {
           <div>
             <div className="rounded-2xl border border-[#e0b15a]/70 bg-black/55 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-5">
               <BookingButton source="homepage_hero" className={bookingButtonLargeClass} />
-              <p className="mt-3 max-w-xl text-sm leading-6 text-[#f0dfbf] sm:text-base">{BOOKING_HOW_IT_WORKS}</p>
+              <p className="mt-3 max-w-xl text-[13px] leading-5 text-[#f0dfbf] sm:text-base sm:leading-6">{BOOKING_HOW_IT_WORKS}</p>
             </div>
 
             <p className="mt-6 text-[11px] font-semibold tracking-[0.2em] text-[#d6b27d]">{businessTagline.toUpperCase()}</p>
