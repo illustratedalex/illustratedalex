@@ -1,11 +1,11 @@
 import { createPageMetadata, studioJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import { FloatingTextButton } from "@/components/floating-text-button";
+import { BookingButton, bookingButtonLargeClass } from "@/components/booking-button";
 import { TrackedLink } from "@/components/tracked-link";
 import { clientReviews, PUBLIC_SITE_SLUG, REVIEWS_SOURCE_URL } from "@/data/reviews";
 import {
-  BOOKING_URL,
+  BOOKING_HOW_IT_WORKS,
   GIFT_CARD_URL,
   TEXT_STUDIO_URL,
   businessTagline,
@@ -50,15 +50,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(studioJsonLd).replace(/</g, "\\u003c") }}
       />
-      <div className="border-b border-[#7d5b2e]/40 bg-[#14110d] px-4 py-2 text-center">
-        <a
-          href={madFlasherStudioUrl}
-          className="inline-flex min-h-11 items-center rounded px-2 text-sm font-semibold text-[#f0dfbf] underline decoration-[#bc8f4d] underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bc8f4d]"
-        >
-          Mad Flasher · Studio Flash &amp; Events
-        </a>
-      </div>
-      <section className="relative min-h-[82vh] overflow-hidden">
+      <section className="relative overflow-hidden">
         <Image
           src="/images/studio/IMG_2491.webp"
           alt="Exterior of Illustrated Alex Tattoo and Piercing at 18 Opera House Square in Claremont, New Hampshire"
@@ -70,20 +62,25 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/80 to-black/55" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-[#0a0a0a]/30" />
 
-        <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8 lg:py-20">
+        <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8 lg:py-12">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-[#d6b27d]">{businessTagline.toUpperCase()}</p>
-            <h1 className="font-display mt-4 text-4xl leading-[0.95] font-semibold tracking-[0.04em] text-[#f4e6c9] sm:text-6xl md:text-7xl lg:text-8xl">
+            <div className="rounded-2xl border border-[#e0b15a]/70 bg-black/55 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-5">
+              <BookingButton source="homepage_hero" className={bookingButtonLargeClass} />
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#f0dfbf] sm:text-base">{BOOKING_HOW_IT_WORKS}</p>
+            </div>
+
+            <p className="mt-6 text-[11px] font-semibold tracking-[0.2em] text-[#d6b27d]">{businessTagline.toUpperCase()}</p>
+            <h1 className="font-display mt-3 text-4xl leading-[0.95] font-semibold tracking-[0.04em] text-[#f4e6c9] sm:text-6xl md:text-7xl lg:text-8xl">
               ILLUSTRATED
               <br />
               ALEX
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-[#e6d7ba] sm:text-lg sm:leading-8">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#e6d7ba] sm:text-lg sm:leading-8">
               Custom tattoos, professional piercing, and nearly four decades of experience. Based in Claremont, New
               Hampshire, with guest artist appearances in Connecticut and California.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-2.5">
+            <div className="mt-6 flex flex-wrap gap-2.5">
               <span className="rounded-full border border-[#9f7a3f]/60 bg-black/35 px-3 py-2 text-[10px] leading-tight text-[#ead6b3] sm:px-4 sm:py-1.5 sm:text-[11px]">
                 18 Opera House Square, Claremont NH
               </span>
@@ -100,37 +97,29 @@ export default function Home() {
               {studioHoursSummary}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <TrackedLink
-                href={BOOKING_URL}
-                eventName="book_now_click"
-                eventParams={{ source: "homepage_hero" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 w-full rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-5 py-2.5 text-center text-[11px] font-semibold tracking-[0.1em] text-[#1e1408] sm:w-auto"
-              >
-                BOOK APPOINTMENT
-              </TrackedLink>
-              <TrackedLink
-                href={heroShopUrl}
-                eventName="shop_click"
-                eventParams={{ source: "homepage_hero" }}
-                className="min-h-11 w-full rounded-full border border-[#bc8f4d] bg-transparent px-5 py-2.5 text-center text-[11px] font-semibold tracking-[0.1em] text-[#e7d4b4] sm:w-auto"
-              >
-                SHOP JEWELRY &amp; AFTERCARE
-              </TrackedLink>
+            <p className="mt-5 text-sm leading-6 text-[#c4aa7f]">
+              Prefer to send a reference first?{" "}
               <TrackedLink
                 href={TEXT_STUDIO_URL}
                 eventName="text_studio_click"
                 eventParams={{ source: "homepage_hero" }}
-                className="min-h-11 w-full rounded-full border border-[#bc8f4d] bg-transparent px-5 py-2.5 text-center text-[11px] font-semibold tracking-[0.1em] text-[#e7d4b4] sm:w-auto"
+                className="underline underline-offset-4 hover:text-[#f0dfbf]"
               >
-                TEXT REFERENCE IMAGE
+                Text the studio
               </TrackedLink>
-            </div>
+              {" · "}
+              <TrackedLink
+                href={heroShopUrl}
+                eventName="shop_click"
+                eventParams={{ source: "homepage_hero" }}
+                className="underline underline-offset-4 hover:text-[#f0dfbf]"
+              >
+                Shop jewelry and aftercare
+              </TrackedLink>
+            </p>
           </div>
 
-          <div className="w-full">
+          <div className="hidden w-full lg:block">
             <div className="relative mx-auto w-full max-w-[420px] rounded-3xl border border-[#8c6a37]/45 bg-black/35 p-5 backdrop-blur-md lg:ml-auto">
               <div className="absolute -inset-1 -z-10 rounded-3xl bg-gradient-to-br from-[#b48b4a]/18 to-transparent" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#8c6a37]/35 bg-gradient-to-b from-[#1a130b] to-black/80">
@@ -152,9 +141,16 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        <FloatingTextButton trackSource="floating_button" />
       </section>
+
+      <div className="border-b border-[#7d5b2e]/40 bg-[#14110d] px-4 py-2 text-center">
+        <a
+          href={madFlasherStudioUrl}
+          className="inline-flex min-h-11 items-center rounded px-2 text-sm font-semibold text-[#f0dfbf] underline decoration-[#bc8f4d] underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bc8f4d]"
+        >
+          Mad Flasher · Studio Flash &amp; Events
+        </a>
+      </div>
 
       <section className="border-t border-[#7d5b2e]/40 bg-[#0f0f0f] py-14 text-[#f0dfbf]">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -276,60 +272,44 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="rounded-xl border border-[#7d5b2e]/45 bg-[#0f0f0f] p-6 sm:p-8">
-            <h2 className="font-display text-3xl font-semibold text-[#f0dfbf] sm:text-4xl">Appointments, Jewelry &amp; Aftercare</h2>
-            <p className="mt-3 max-w-2xl text-base leading-8 text-[#dbc8a7]">
-              Book appointments, shop jewelry and aftercare, purchase gift cards, or text the studio if you need help
-              choosing the right service.
-            </p>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#dbc8a7]">
-              Not sure what to send with your tattoo idea? Use the{" "}
-              <a
-                href="https://needlebooking.com/guides/tattoo-booking-request"
-                className="text-[#e1c18c] underline underline-offset-4"
-              >
-                NeedleBooking booking-request checklist
-              </a>{" "}
-              to organize placement, size and references before contacting the studio.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <TrackedLink
-                href={BOOKING_URL}
-                eventName="book_now_click"
-                eventParams={{ source: "homepage_book_section" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-5 py-2.5 text-[11px] font-semibold tracking-[0.1em] text-[#1e1408]"
-              >
-                BOOK APPOINTMENT
-              </TrackedLink>
+          <div className="rounded-xl border border-[#c9a15a]/55 bg-[#0f0f0f] p-6 sm:p-8">
+            <h2 className="font-display text-3xl font-semibold text-[#f0dfbf] sm:text-4xl">Book your appointment</h2>
+            <p className="mt-3 max-w-2xl text-base leading-8 text-[#dbc8a7]">{BOOKING_HOW_IT_WORKS}</p>
+            <div className="mt-6">
+              <BookingButton source="homepage_book_section" />
+            </div>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#c4aa7f]">
+              Need jewelry, aftercare, or a gift card?{" "}
               <TrackedLink
                 href="/shop"
                 eventName="shop_click"
                 eventParams={{ source: "homepage_book_section" }}
-                className="min-h-11 rounded-full border border-[#bc8f4d] bg-transparent px-5 py-2.5 text-[11px] font-semibold tracking-[0.1em] text-[#e7d4b4]"
+                className="underline underline-offset-4 hover:text-[#f0dfbf]"
               >
-                SHOP JEWELRY &amp; AFTERCARE
+                Shop jewelry and aftercare
               </TrackedLink>
+              {" · "}
               <TrackedLink
                 href={GIFT_CARD_URL}
                 eventName="gift_card_click"
                 eventParams={{ source: "homepage_book_section" }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-11 rounded-full border border-[#bc8f4d] bg-transparent px-5 py-2.5 text-[11px] font-semibold tracking-[0.1em] text-[#e7d4b4]"
+                className="underline underline-offset-4 hover:text-[#f0dfbf]"
               >
-                GIFT CARDS ↗
+                Gift cards
               </TrackedLink>
+              . Questions first?{" "}
               <TrackedLink
                 href={TEXT_STUDIO_URL}
                 eventName="text_studio_click"
                 eventParams={{ source: "homepage_book_section" }}
-                className="min-h-11 rounded-full border border-[#bc8f4d] bg-transparent px-5 py-2.5 text-[11px] font-semibold tracking-[0.1em] text-[#e7d4b4]"
+                className="underline underline-offset-4 hover:text-[#f0dfbf]"
               >
-                TEXT THE STUDIO
+                Text the studio
               </TrackedLink>
-            </div>
+              .
+            </p>
           </div>
         </div>
       </section>

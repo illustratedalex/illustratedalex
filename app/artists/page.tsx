@@ -1,6 +1,8 @@
 import { createPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
+import { BookingCta } from "@/components/booking-cta";
+import { BookingButton } from "@/components/booking-button";
 import { aboutBio, ALEX_BOOKING_URL, CHI_BOOKING_URL } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
@@ -12,7 +14,11 @@ export const metadata = createPageMetadata(
 export default function ArtistsPage() {
   return (
     <div className="bg-[#111] text-[#f0dfbf]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-8">
+          <BookingCta source="artists_page" />
+        </div>
+
         <section className="mb-10 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">
             Illustrated Alex Tattoo &amp; Piercing
@@ -37,20 +43,13 @@ export default function ArtistsPage() {
                   {paragraph}
                 </p>
               ))}
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <BookingButton source="artists_alex" label="Book with Alex" href={ALEX_BOOKING_URL} />
                 <Link
                   href="/portfolio"
                   className="rounded-full border border-[#bc8f4d] bg-transparent px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
                 >
                   View Alex&apos;s Work
-                </Link>
-                <Link
-                  href={ALEX_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#1e1408]"
-                >
-                  Book with Alex
                 </Link>
               </div>
             </div>
@@ -103,14 +102,7 @@ export default function ArtistsPage() {
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href={CHI_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#1e1408]"
-                >
-                  Book with Chi
-                </Link>
+                <BookingButton source="artists_chi" label="Book with Chi" href={CHI_BOOKING_URL} />
               </div>
             </div>
           </div>

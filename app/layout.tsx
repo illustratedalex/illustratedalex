@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import { MobileBookBar } from "@/components/mobile-book-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { GA_MEASUREMENT_ID } from "@/data/site-content";
@@ -44,10 +45,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
       <body className="min-h-full bg-[#0a0a0a] text-[#f0dfbf] antialiased">
-        <div className="flex min-h-full flex-col">
+        <div className="flex min-h-full flex-col pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <MobileBookBar />
         </div>
         {GA_MEASUREMENT_ID ? (
           <>

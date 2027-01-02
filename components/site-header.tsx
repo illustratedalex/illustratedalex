@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookingButton } from "@/components/booking-button";
 import { MobileNav } from "@/components/mobile-nav";
 import { TrackedLink } from "@/components/tracked-link";
 import { bookingUrl, primaryNav } from "@/data/site-content";
@@ -30,33 +31,38 @@ export function SiteHeader() {
                     href={item.href}
                     eventName="shop_click"
                     eventParams={{ source: "header_nav" }}
-                    className="uppercase transition hover:text-white"
+                    className="uppercase transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bc8f4d]"
                   >
                     {item.label.toUpperCase()}
                   </TrackedLink>
                 ) : (
-                  <Link href={item.href} className="uppercase transition hover:text-white">
+                  <Link
+                    href={item.href}
+                    className="uppercase transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bc8f4d]"
+                  >
                     {item.label.toUpperCase()}
                   </Link>
                 )}
               </li>
             ))}
             <li>
-              <TrackedLink
-                href={bookingUrl}
-                eventName="book_now_click"
-                eventParams={{ source: "header_desktop" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-[#b88a45] bg-[#b88a45] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#1a1105] transition hover:bg-[#c69952]"
-              >
-                Book Now
-              </TrackedLink>
+              <BookingButton
+                source="header_desktop"
+                label="Book Now"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[#f0d7a4] bg-[#e0b15a] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#1a1105] transition hover:bg-[#ecc57a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4e6c9]"
+              />
             </li>
           </ul>
         </nav>
 
-        <MobileNav items={[...primaryNav, { href: bookingUrl, label: "Book Now", external: true }]} />
+        <div className="flex items-center gap-2 xl:hidden">
+          <BookingButton
+            source="header_mobile"
+            label="Book Now"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[#f0d7a4] bg-[#e0b15a] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#1a1105] transition hover:bg-[#ecc57a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4e6c9] sm:px-4 sm:text-xs"
+          />
+          <MobileNav items={[...primaryNav, { href: bookingUrl, label: "Book Now", external: true }]} />
+        </div>
       </div>
     </header>
   );

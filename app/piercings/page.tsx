@@ -1,6 +1,7 @@
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { bookingUrl } from "@/data/site-content";
+import { BookingCta } from "@/components/booking-cta";
+import { BookingButton } from "@/components/booking-button";
 
 export const metadata = createPageMetadata(
   "/piercings",
@@ -17,7 +18,11 @@ const piercingTypes = [
 export default function PiercingsPage() {
   return (
     <div className="bg-[#111] text-[#f0dfbf]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-8">
+          <BookingCta source="piercings_page" heading="Book a piercing appointment" />
+        </div>
+
         <div className="mb-12 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">Piercings</p>
           <h1 className="font-display text-5xl font-semibold text-[#f0dfbf] sm:text-6xl">Professional Body Piercing</h1>
@@ -72,19 +77,12 @@ export default function PiercingsPage() {
         <section className="mt-8 rounded-xl border border-[#7d5b2e]/40 bg-[#0f0f0f] p-6 sm:p-8">
           <h2 className="font-display text-3xl font-semibold text-[#f0dfbf]">Ready to book?</h2>
           <p className="mt-3 mb-6 text-sm leading-7 text-[#dbc8a7]">
-            Piercing appointments start with a consultation — placement, jewelry, and aftercare discussed before
-            anything starts. Walk-ins for quick services may be available when the schedule allows, but texting first is
-            the fastest way to check.
+            Appointments are booked online through Square. Piercing appointments start with a consultation — placement,
+            jewelry, and aftercare discussed before anything starts. Walk-ins for quick services may be available when
+            the schedule allows.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-8 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#1e1408]"
-            >
-              BOOK A PIERCING
-            </Link>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <BookingButton source="piercings_page_footer" />
             <Link
               href="/aftercare"
               className="rounded-full border border-[#bc8f4d] bg-transparent px-8 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
