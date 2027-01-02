@@ -1,9 +1,10 @@
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { FloatingTextButton } from "@/components/floating-text-button";
+import { BookingCta } from "@/components/booking-cta";
+import { BookingButton } from "@/components/booking-button";
 import { StudioHours } from "@/components/studio-hours";
 import { StudioMedia } from "@/components/studio-media";
-import { BOOKING_URL, STUDIO_PHONE, TEXT_STUDIO_URL, serviceAreaSentence } from "@/data/site-content";
+import { STUDIO_PHONE, TEXT_STUDIO_URL, serviceAreaSentence } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
   "/contact",
@@ -14,12 +15,17 @@ export const metadata = createPageMetadata(
 export default function ContactPage() {
   return (
     <div className="bg-[#111] text-[#f0dfbf]">
-      <div id="book" className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div id="book" className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mb-8">
+          <BookingCta source="contact_page" />
+        </div>
+
         <div className="mb-12 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">Contact</p>
           <h1 className="font-display text-4xl font-semibold text-[#f0dfbf] sm:text-6xl">Contact the Studio</h1>
           <p className="max-w-3xl text-base leading-7 text-[#dbc8a7] sm:text-lg sm:leading-8">
-            Text first for tattoo references, piercing questions, and booking guidance.
+            All appointments are made online. Text the studio if you have a tattoo reference or a
+            piercing question.
           </p>
         </div>
 
@@ -32,7 +38,7 @@ export default function ContactPage() {
               <p className="mt-2 font-display text-3xl font-semibold text-[#f0dfbf] sm:text-4xl">(603) 843-7005</p>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-[#dbc8a7]">
                 If you have a tattoo reference image, text it to me first. I&rsquo;ll let you know how much time to
-                book online through Square.
+                book online.
               </p>
             </section>
 
@@ -51,7 +57,7 @@ export default function ContactPage() {
                 {
                   number: "3",
                   title: "FOR BOOKING HELP",
-                  body: "If you are unsure which Square service to choose, text first and I’ll point you in the right direction.",
+                  body: "If you are unsure which service to choose, text first and I’ll point you in the right direction.",
                 },
               ].map((item) => (
                 <article key={item.number} className="rounded-xl border border-[#7d5b2e]/35 bg-[#0f0f0f] p-5 sm:p-6">
@@ -68,26 +74,19 @@ export default function ContactPage() {
               ))}
             </section>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <BookingButton source="contact_page_actions" />
               <Link
                 href={TEXT_STUDIO_URL}
-                className="min-h-11 rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#1e1408]"
+                className="min-h-11 rounded-full border border-[#bc8f4d] bg-transparent px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
               >
-                TEXT NOW
+                TEXT THE STUDIO
               </Link>
               <Link
                 href={`tel:${STUDIO_PHONE}`}
                 className="min-h-11 rounded-full border border-[#bc8f4d] bg-transparent px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
               >
                 CALL THE STUDIO
-              </Link>
-              <Link
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 rounded-full border border-[#bc8f4d] bg-transparent px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
-              >
-                BOOK ONLINE
               </Link>
             </div>
           </div>
@@ -115,8 +114,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-
-      <FloatingTextButton />
     </div>
   );
 }

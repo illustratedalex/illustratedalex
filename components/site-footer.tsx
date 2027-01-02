@@ -1,11 +1,26 @@
 import Link from "next/link";
+import { BookingButton } from "@/components/booking-button";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
 import { TrackedLink } from "@/components/tracked-link";
-import { businessFullName, GIFT_CARD_URL, primaryNav, studioAddress, studioHoursCompact } from "@/data/site-content";
+import {
+  businessFullName,
+  GIFT_CARD_URL,
+  primaryNav,
+  studioAddress,
+  studioHoursCompact,
+} from "@/data/site-content";
 
 export function SiteFooter() {
   return (
     <footer id="site-footer" className="mt-16 border-t border-[#7d5b2e]/35 bg-[#0d0d0d] text-[#f0dfbf]">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-28 sm:px-6 md:pb-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-10 sm:px-6 md:pb-12 lg:px-8">
+        <section className="mb-8 rounded-xl border border-[#c9a15a]/50 bg-[#14110d] p-5 sm:p-6">
+          <h2 className="font-display text-2xl font-semibold text-[#f0dfbf] sm:text-3xl">Book your appointment</h2>
+          <BookingHowItWorks className="mt-2" />
+          <div className="mt-5">
+            <BookingButton source="footer" />
+          </div>
+        </section>
         <p className="text-sm font-medium">{businessFullName}</p>
         <p className="mt-1 text-sm text-[#dbc8a7]">{studioAddress}</p>
         <p className="mt-1 text-sm text-[#dbc8a7]">{studioHoursCompact}</p>
@@ -49,7 +64,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <p className="mt-4 text-sm text-[#d7c4a1]">
-          Also built by Alex: {" "}
+          Also built by Alex:{" "}
           <Link
             href="https://needlebooking.com/"
             target="_blank"
@@ -58,6 +73,17 @@ export function SiteFooter() {
           >
             NeedleBook — tattoo booking and studio software ↗
           </Link>
+        </p>
+        <p className="mt-2 text-sm text-[#d7c4a1]">
+          Planning a tattoo request?{" "}
+          <a
+            href="https://needlebooking.com/guides/tattoo-booking-request"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-[#f0dfbf]"
+          >
+            NeedleBooking booking-request checklist ↗
+          </a>
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#7d5b2e]/35 pt-4">
           <p className="text-xs text-[#be9a62]">

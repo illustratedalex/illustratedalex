@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { bookingUrl, mountainsideBio } from "@/data/site-content";
+import { BookingButton } from "@/components/booking-button";
+import { mountainsideBio } from "@/data/site-content";
 
 export const metadata: Metadata = {
   title: "Mountainside Legacy",
@@ -112,14 +113,7 @@ export default function MountainsideLegacyPage() {
           >
             BACK TO ARTISTS
           </Link>
-          <Link
-            href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-6 py-2.5 text-center text-xs font-semibold tracking-[0.1em] text-[#1e1408]"
-          >
-            BOOK APPOINTMENT
-          </Link>
+          <BookingButton source="mountainside_legacy_page" />
         </div>
       </div>
     </div>

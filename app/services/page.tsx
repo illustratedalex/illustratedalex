@@ -1,8 +1,10 @@
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { BookingCta } from "@/components/booking-cta";
+import { BookingButton } from "@/components/booking-button";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
-import { bookingUrl, services } from "@/data/site-content";
+import { services } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
   "/services",
@@ -13,7 +15,9 @@ export const metadata = createPageMetadata(
 export default function ServicesPage() {
   return (
     <div className="bg-[#f3efe6] text-[#1a1511]">
-    <div className="mx-auto w-full max-w-6xl space-y-12 px-4 py-16 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+      <BookingCta source="services_page" tone="light" />
+
       <SectionHeading
         eyebrow="Services"
         title="What we do"
@@ -44,14 +48,9 @@ export default function ServicesPage() {
             Piercings
           </Link>
         </p>
-        <Link
-          href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center rounded-sm bg-[#1a1511] px-5 py-2.5 text-sm font-semibold text-[#f3ede3] transition hover:bg-[#2e261e]"
-        >
-          Book a Consultation
-        </Link>
+        <div className="mt-4">
+          <BookingButton source="services_page_footer" />
+        </div>
       </div>
     </div>
     </div>

@@ -10,6 +10,7 @@ type TrackedLinkProps = LinkProps & {
   className?: string;
   target?: string;
   rel?: string;
+  "aria-label"?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   eventName?: AnalyticsEventName;
   eventParams?: Record<string, string | number | boolean | undefined>;

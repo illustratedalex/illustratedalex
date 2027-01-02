@@ -1,5 +1,6 @@
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { BookingButton } from "@/components/booking-button";
 import { TrackedLink } from "@/components/tracked-link";
 import { ProductGrid } from "@/components/shop/product-card";
 import {
@@ -11,7 +12,7 @@ import {
   productsIn,
   studioCaseNotes,
 } from "@/data/catalog";
-import { BOOKING_URL, GIFT_CARD_URL } from "@/data/site-content";
+import { GIFT_CARD_URL } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
   "/shop",
@@ -152,9 +153,7 @@ export default function ShopPage() {
       </section>
 
       <section className="flex flex-col gap-3 border-t border-[#7d5b2e]/30 pt-8 sm:flex-row">
-        <TrackedLink href={BOOKING_URL} eventName="book_now_click" eventParams={{ source: "shop_home" }} target="_blank" rel="noopener noreferrer" className={`${buttonClass} bg-[#bc8f4d] text-[#1e1408]`}>
-          Book appointment
-        </TrackedLink>
+        <BookingButton source="shop_home" />
         <TrackedLink href={GIFT_CARD_URL} eventName="gift_card_click" eventParams={{ source: "shop_home" }} target="_blank" rel="noopener noreferrer" className={`${buttonClass} text-[#e7d4b4]`}>
           Gift cards
         </TrackedLink>

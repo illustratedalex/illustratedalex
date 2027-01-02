@@ -1,6 +1,7 @@
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { bookingUrl, mountainsideBio } from "@/data/site-content";
+import { BookingButton } from "@/components/booking-button";
+import { mountainsideBio } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
   "/mountainside",
@@ -50,14 +51,7 @@ export default function MountainsidePage() {
         >
           Meet the Artists
         </Link>
-        <Link
-          href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-sm bg-[#1a1511] px-7 py-3 text-center text-sm font-semibold text-[#f3ede3] transition hover:bg-[#2e261e]"
-        >
-          Book at Illustrated Alex
-        </Link>
+        <BookingButton source="mountainside_page" label="Book Your Appointment" />
       </div>
     </div>
   );

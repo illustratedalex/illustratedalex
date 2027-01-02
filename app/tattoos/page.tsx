@@ -1,7 +1,10 @@
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { BookingCta } from "@/components/booking-cta";
+import { BookingButton } from "@/components/booking-button";
+import { BookingHowItWorks } from "@/components/booking-how-it-works";
 import { StudioHours } from "@/components/studio-hours";
-import { bookingUrl, serviceAreaSentence, studioAddress } from "@/data/site-content";
+import { serviceAreaSentence, studioAddress } from "@/data/site-content";
 
 export const metadata = createPageMetadata(
   "/tattoos",
@@ -32,7 +35,11 @@ const tattooNotes = [
 export default function TattoosPage() {
   return (
     <div className="bg-[#111] text-[#f0dfbf]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-8">
+          <BookingCta source="tattoos_page" heading="Book a tattoo appointment" />
+        </div>
+
         <div className="mb-12 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#be9a62]">Tattoos</p>
           <h1 className="font-display text-5xl font-semibold text-[#f0dfbf] sm:text-6xl">Tattoo Shop in Claremont, NH</h1>
@@ -87,19 +94,12 @@ export default function TattoosPage() {
 
         <section className="mt-8 rounded-xl border border-[#7d5b2e]/40 bg-[#0f0f0f] p-6 sm:p-8">
           <h2 className="font-display text-3xl font-semibold text-[#f0dfbf]">Ready to plan a tattoo?</h2>
+          <BookingHowItWorks className="mt-3" />
           <p className="mt-3 mb-6 text-sm leading-7 text-[#dbc8a7]">
-            Look through the portfolio, then text the studio with your reference. Booking is online once you know how
-            much time the piece needs.
+            Look through the portfolio, and text the studio if you want help deciding how much time the piece needs.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-[#bc8f4d] bg-[#bc8f4d] px-8 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#1e1408]"
-            >
-              BOOK A TATTOO
-            </Link>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <BookingButton source="tattoos_page_footer" label="Book Your Appointment" />
             <Link
               href="/portfolio"
               className="rounded-full border border-[#bc8f4d] bg-transparent px-8 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#e7d4b4]"
